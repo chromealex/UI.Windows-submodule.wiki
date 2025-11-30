@@ -1,4 +1,4 @@
-Screen code sample:
+# Screen code sample:
 ```csharp
     public class MyScreen : LayoutWindowType {
 
