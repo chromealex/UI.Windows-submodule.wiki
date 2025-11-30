@@ -1,5 +1,8 @@
 # API
 
+> [!NOTE] 
+> You don't need to use Image/RawImage/Text/TMP* references to control their state. In UIWS there are ready components containers for each of them as a replacement.
+
 ## WindowSystem API
 
 ```csharp
@@ -12,6 +15,22 @@ MyScreen screenInstance = WindowSystem.ShowSync<MyScreen>();
 // show MyScreen in asynchronous mode and pass some parameters to the OnParametersPass method
 WindowHandler<MyScreen> screenHandle = WindowSystem.Closure(someData).Show<MyScreen>(static (w, data) => w.OnParametersPass(data)); 
 ```
+
+## Default components API
+ 
+> [!IMPORTANT] 
+> Do not use gameObject.SetActive API with a UIWS components
+
+```csharp
+// Show component (like a gameObject.SetActive(true), but with animations and right FSM state)
+component.Show();
+// Hide component (like a gameObject.SetActive(false), but with animations and right FSM state)
+component.Hide();
+// Show or hide component depends on boolean state
+component.ShowHide(bool);
+```
+
+There are a lot of default components implemented, here are some common cases which may be useful:
 
 ## TextComponent API
 
