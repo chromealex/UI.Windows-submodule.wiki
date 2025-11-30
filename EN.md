@@ -1,15 +1,16 @@
 # API
 
-## Basic screens API:
+## WindowSystem API
+
 ```csharp
 // show MyScreen in asynchronous mode
-WindowSystem.Show<MyScreen>();
+WindowHandler<MyScreen> screenHandle = WindowSystem.Show<MyScreen>();
 
 // show MyScreen immediately and return it's instance
-WindowSystem.ShowSync<MyScreen>();
+MyScreen screenInstance = WindowSystem.ShowSync<MyScreen>();
 
 // show MyScreen in asynchronous mode and pass some parameters to the OnParametersPass method
-WindowSystem.Closure(someData).Show<MyScreen>(static (w, data) => w.OnParametersPass(data)); 
+WindowHandler<MyScreen> screenHandle = WindowSystem.Closure(someData).Show<MyScreen>(static (w, data) => w.OnParametersPass(data)); 
 ```
 
 ## TextComponent API
@@ -83,6 +84,41 @@ imageComponent.SetImage(resource);
 | `SetMaterial` | Set material instance to the UGUI Image/RawImage |
 | `SetFillAmount` | Set fill amount to the UGUI Image fillAmount field |
 | `SetColor` | Set color to the UGUI Image/RawImage color field |
+
+## ListComponent API
+
+```csharp
+// default usage
+var arr = new SomeData[...];
+listComponent.SetItems(arr.Length, (item, parameters) => {
+   // item is a view instance
+   item.SetInfo(arr[parameters.index]);
+});
+
+// set without allocations
+var arr = new SomeData[...];
+listComponent.Closure((arr, someData: 123)).SetItems(arr.Length, static (item, parameters) => {
+   // item is a view instance
+   item.SetInfo(parameters.data.arr[parameters.index], parameters.data.someData);
+});
+
+// list fill is async, so we may have to use complete callback
+var arr = new SomeData[...];
+listComponent.SetItems(arr.Length, (item, parameters) => {
+   ...
+}, (parameters, result) => {
+   // result is TRUE if list is complete and FALSE if it's not ready yet
+   // for example, if we call SetItems in Update method - we will get result as FALSE for a few frames and then TRUE when the job is done
+});
+```
+
+## Components Modules
+
+You can add custom modules for components where you can handle or change default behavior.
+
+## Screens Modules
+
+You can add custom modules for screens to add some common layout things like a player resource panel, or add some common behavior like a back button or close background behavior.
 
 # Screen code sample
 
