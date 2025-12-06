@@ -7,6 +7,9 @@
 
 #### Default API
 
+> [!NOTE] 
+> WindowSystem and ListComponent have a Closure API call which allows to pass some data without allocation.
+
 ```csharp
 // show MyScreen in asynchronous mode
 WindowHandler<MyScreen> screenHandle = WindowSystem.Show<MyScreen>();
