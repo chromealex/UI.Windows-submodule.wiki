@@ -118,7 +118,7 @@ textComponent.SetText(10, "/", 100);
 
 | SourceValue | Description |
 |:---------|:--------|
-| `SourceValue.Digits` | Default value formatted with InvariantCulture |
+| `SourceValue.Digits` | Default value formatted with InvariantCulture or custom text formatter if applied |
 | `SourceValue.Seconds` | Format with default time format in seconds |
 | `SourceValue.Milliseconds` | Format with default time format in milliseconds |
 | `SourceValue.Percent` | Add percent char at the end of the value (ex: 15%) with InvariantCulture |
