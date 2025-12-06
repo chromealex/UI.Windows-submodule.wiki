@@ -37,19 +37,36 @@ WindowHandler<MyScreen> screenHandle = WindowSystem.Closure(someData).Show<MyScr
 #### States
 
 Each WindowObject has a state (`ObjectState`):
-```
-NotInitialized // Object is not initialized (valid for prefab or if it's hidden by default)
-Initializing // Object is in initializing state (Show API just called)
-Loading // If it is require - loading states will be used
-Loaded // When object loading is complete - this state will be applied
-Initialized // After object loads - object has become initialized
-Showing // Start showing animations for all children object
-Shown // All children object animations are completed
-Hiding // Hide API just called and all animations for children has been started
-Hidden // Object becomes hidden after all animations has been completed
-DeInitializing // When Hide API completes - UIWS will determine what to do with the object, if it must be pooled - object leaves in Hidden state, otherwise object starts de-initialization (Unity Destroy analogy)
-DeInitialized // When all de-initialization jobs are done
-```
+| `Object State` | Description |
+|:----------------|:--------|
+| NotInitialized | Object is not initialized (valid for prefab or if it's hidden by default) |
+| Initializing | Object is in initializing state (Show API just called) |
+| Loading | If it is require - loading states will be used |
+| Loaded | When object loading is complete - this state will be applied |
+| Initialized | After object loads - object has become initialized |
+| Showing | Start showing animations for all children object |
+| Shown | All children object animations are completed |
+| Hiding | Hide API just called and all animations for children has been started |
+| Hidden | Object becomes hidden after all animations has been completed |
+| DeInitializing | When Hide API completes - UIWS will determine what to do with the object, if it must be pooled - object leaves in Hidden state, otherwise object starts de-initialization (Unity Destroy analogy) |
+| DeInitialized | When all de-initialization jobs are done |
+
+#### WindowObject method overrides
+
+| `Method` | Description |
+|:----------------|:--------|
+| OnInit | When object OnInitialized state applied. It's called once for the new object instance. |
+| OnDeInit | When object will be destroyed from scene |
+| OnShowBegin | Show API called. Animation has been started for current object |
+| OnShowEnd | Animation has beed complete for current object and all children |
+| OnHideBegin | Hide API called. Animation has been started for current object |
+| OnHideEnd | Animation has beed complete for current object and all children |
+| OnFocusTook | When focus on window is returned back or new window is shown at the top of others |
+| OnFocusLost | When focus on window is lost |
+| OnLayoutReady | When layout is ready. Here you can use uGUI layout object size or position |
+| OnPoolGet | Object was in pool and now used |
+| OnPoolAdd | Object needs to be pooled and Hidden state is applied |
+
 
 ## Default components API
  
