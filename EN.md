@@ -54,6 +54,7 @@ textComponent.SetText(10, "/", 100);
 
 | Method | Description |
 |:---------|:--------|
+| `SetValueFormat(ITextFormatter, string)` | Set custom value formatter |
 | `SetValue(double)` | Set value as text |
 | `SetValue(double, SourceValue)` | Set value as text and format it with SourceValue |
 | `SetValue(double, SourceValue.Seconds, [normal] TimeResult, [short] TimeResult)` | Set value as a time between short and normal variants (depends on value) |
@@ -74,6 +75,8 @@ textComponent.SetText(10, "/", 100);
 buttonComponent.SetCallback(SomeMethod);
 // or you can use closure-free method to avoid unnecessary allocations
 buttonComponent.SetCallback(closureState, static (data) => ...);
+// set interactable button state
+buttonComponent.SetInteractable(state);
 
 // ButtonComponent has an inheritance from GenericComponent, 
 // so you can use GenericComponent's Get<>() method to get children components
@@ -83,6 +86,14 @@ buttonComponent.Get<TextComponent>().SetText(...)
 buttonComponent.AddCallback(...)
 buttonComponent.RemoveCallback(...)
 ```
+
+| Method | Description |
+|:---------|:--------|
+| `SetInteractable` | Set button interactable state |
+| `SetCallback(TState, (TState) => ...)` | Replace button callback with zero-allocation method |
+| `SetCallback(() => ...)` | Replace button callback |
+| `AddCallback(() => ...)` | Add button callback |
+| `RemoveCallback(() => ...)` | Remove button callback |
 
 ## ImageComponent API
 
@@ -103,6 +114,9 @@ imageComponent.SetImage(resource);
 | `SetMaterial` | Set material instance to the UGUI Image/RawImage |
 | `SetFillAmount` | Set fill amount to the UGUI Image fillAmount field |
 | `SetColor` | Set color to the UGUI Image/RawImage color field |
+| `SetImage(Sprite)` | Set sprite to Image |
+| `SetImage(Texture2D)` | Set texture to RawImage |
+| `SetImage(Resource)` | Set custom resource as sprite or texture |
 
 ## ListComponent API
 
@@ -131,9 +145,17 @@ listComponent.SetItems(arr.Length, (item, parameters) => {
 });
 ```
 
+| Method | Description |
+|:---------|:--------|
+| `SetItems` | Set items from your data source |
+| `Clear` | Remove all list items |
+| `AddItem` | Add custom source item |
+| `GetItem` | Return item by index in visible items list |
+
 ## Components Modules
 
-You can add custom modules for components where you can handle or change default behavior.
+You can add custom modules for components where you can handle or change default component behavior.
+For example: if you want to format text or value in TextComponent, you can add module which overrides set text method.
 
 ## Screens Modules
 
