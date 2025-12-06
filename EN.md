@@ -16,6 +16,41 @@ MyScreen screenInstance = WindowSystem.ShowSync<MyScreen>();
 WindowHandler<MyScreen> screenHandle = WindowSystem.Closure(someData).Show<MyScreen>(static (w, data) => w.OnParametersPass(data)); 
 ```
 
+## Overview
+
+#### Inheritance
+
+`YourComponent` -> `WindowComponent` -> `WindowObject` -> `MonoBehaviour`
+
+`YourScreen` -> `LayoutWindowType` -> `WindowBase` -> `WindowObject` -> `MonoBehaviour`
+
+`WindowLayoutElement` -> `WindowComponent` -> `WindowObject` -> `MonoBehaviour`
+
+`WindowLayout` -> `WindowObject` -> `MonoBehaviour`
+
+`YourWindowModule` -> `WindowModule` -> `WindowLayout` -> `WindowObject` -> `MonoBehaviour`
+
+`YourComponentModule` -> `*ComponentModule` -> `WindowComponentModule` -> `MonoBehaviour`
+
+`YourComponentModule` -> `WindowComponentModule` -> `MonoBehaviour`
+
+#### States
+
+Each WindowObject has a state (`ObjectState`):
+```
+NotInitialized // Object is not initialized (valid for prefab or if it's hidden by default)
+Initializing // Object is in initializing state (Show API just called)
+Loading // If it is require - loading states will be used
+Loaded // When object loading is complete - this state will be applied
+Initialized // After object loads - object has become initialized
+Showing // Start showing animations for all children object
+Shown // All children object animations are completed
+Hiding // Hide API just called and all animations for children has been started
+Hidden // Object becomes hidden after all animations has been completed
+DeInitializing // When Hide API completes - UIWS will determine what to do with the object, if it must be pooled - object leaves in Hidden state, otherwise object starts de-initialization (Unity Destroy analogy)
+DeInitialized // When all de-initialization jobs are done
+```
+
 ## Default components API
  
 > [!IMPORTANT] 
@@ -28,6 +63,10 @@ component.Show();
 component.Hide();
 // Show or hide component depends on boolean state
 component.ShowHide(bool);
+// Check component is visible in hierarchy
+component.IsVisible();
+// Check component is visible self
+component.IsVisibleSelf();
 ```
 
 There are a lot of default components implemented, here are some common cases which may be useful:
