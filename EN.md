@@ -5,6 +5,8 @@
 
 ## WindowSystem API
 
+#### Default API
+
 ```csharp
 // show MyScreen in asynchronous mode
 WindowHandler<MyScreen> screenHandle = WindowSystem.Show<MyScreen>();
@@ -14,6 +16,19 @@ MyScreen screenInstance = WindowSystem.ShowSync<MyScreen>();
 
 // show MyScreen in asynchronous mode and pass some parameters to the OnParametersPass method
 WindowHandler<MyScreen> screenHandle = WindowSystem.Closure(someData).Show<MyScreen>(static (w, data) => w.OnParametersPass(data)); 
+```
+
+#### Advanced API
+
+```csharp
+// Send data to all opened screens and their components
+WindowSystem.SendEvent(T data);
+// Register object state once (will be automatically unregistered if fires
+WindowSystem.RegisterActionOnce(TState state, WindowObject instance, WindowEvent windowEvent, System.Action<WindowObject, TState> callback);
+// Register object state
+WindowSystem.RegisterAction(TState state, WindowObject instance, WindowEvent windowEvent, System.Action<WindowObject, TState> callback);
+// Unregister object state
+WindowSystem.UnRegisterAction(TState state, WindowObject instance, WindowEvent windowEvent, System.Action<WindowObject, TState> callback);
 ```
 
 ## Overview
@@ -66,6 +81,7 @@ Each WindowObject has a state (`ObjectState`):
 | OnLayoutReady | When layout is ready. Here you can use uGUI layout object size or position |
 | OnPoolGet | Object was in pool and now used |
 | OnPoolAdd | Object needs to be pooled and Hidden state is applied |
+| OnEvent(T) | WindowSystem.SendEvent has been called with the custom data |
 
 
 ## Default components API
