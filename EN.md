@@ -1,7 +1,7 @@
 # API
 
 > [!NOTE] 
-> You don't need to use Image/RawImage/Text/TMP* references to control their state. In UIWS there are ready components containers for each of them as a replacement.
+> You don't need to use Image/RawImage/Text/TMP*/Button/etc references to control their states. UIWS has component containers for each type as a replacement.
 
 ## WindowSystem API
 
