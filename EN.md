@@ -236,7 +236,15 @@ For example: if you want to format text or value in TextComponent, you can add m
 
 You can add custom modules for screens to add some common layout things like a player resource panel, or add some common behavior like a back button or close background behavior.
 
-# Screen code sample
+# URP Support
+
+Add `UNITY_URP` to project defines
+
+Add `URP Module` module to WindowSystem initializer
+
+# Samples
+
+## Screen Sample
 
 ```csharp
     public class MyScreen : LayoutWindowType {
