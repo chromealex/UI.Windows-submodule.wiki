@@ -55,15 +55,15 @@ WindowSystem.UnRegisterAction(TState state, WindowObject instance, WindowEvent w
 #### Screen Hierarchy
 ```
 YourScreen
--- WindowLayout
----- WindowLayoutElement #1
------- WindowComponent
----- WindowLayoutElement #2
------- WindowComponent
--------- TextComponent
--------- ImageComponent
--- WindowModule #1
--- WindowModule #2
+├── WindowLayout
+│  ├── WindowLayoutElement #1
+│  │  └── WindowComponent
+│  └── WindowLayoutElement #2
+│     └── WindowComponent
+│        ├── TextComponent
+│        └── ImageComponent
+├── WindowModule #1
+└── WindowModule #2
 ```
 
 Separate prefabs:
