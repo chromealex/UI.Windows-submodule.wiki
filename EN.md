@@ -52,6 +52,36 @@ WindowSystem.UnRegisterAction(TState state, WindowObject instance, WindowEvent w
 
 `YourComponentModule` -> `WindowComponentModule` -> `MonoBehaviour`
 
+#### Screen Hierarchy
+```
+YourScreen
+-- WindowLayout
+---- WindowLayoutElement #1
+------ WindowComponent
+---- WindowLayoutElement #2
+------ WindowComponent
+-------- TextComponent
+-------- ImageComponent
+-- WindowModule #1
+-- WindowModule #2
+```
+
+Separate prefabs:
+```
+YourScreen - your screen prefab with Camera (if you use overlay mode - camera will be disabled)
+
+WindowLayout - your layout prefab (Canvas component placed here and safe area settings)
+-- WindowLayoutElement #1 - layout element component (WindowLayoutElement component)
+-- WindowLayoutElement #2
+
+WindowComponent - your component (basically you can use WindowComponent or any other component if you need that)
+-- TextComponent - your text component
+-- ImageComponent - your image component
+
+WindowModule - your screen module prefab (you can use any other WindowModule component here), Canvas component is required here
+-- WindowComponent - window module can store links to any window components inside
+```
+
 #### States
 
 Each WindowObject has a state (`ObjectState`):
